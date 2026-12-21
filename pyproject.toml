@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diffdrive"
+version = "1.0.0"
+description = "Library kinematika robot differential drive"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["diffdrive*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
