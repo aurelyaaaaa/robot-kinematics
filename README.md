@@ -4,16 +4,16 @@ Library Python sederhana untuk perhitungan kinematika robot differential drive.
 
 ## Features
 
-- Forward kinematics
-- Inverse kinematics
-- Pose integration
-- Wheel speed saturation
+- Forward Kinematics: Menghitung kecepatan linear dan sudut robot berdasarkan kecepatan roda.
+- Inverse Kinematics: Menghitung kecepatan roda berdasarkan kecepatan linear dan sudut robot.
+- Pose Integration: Memperbarui posisi dan orientasi robot menggunakan integrasi Euler.
+- Wheel Speed Saturation: Membatasi kecepatan roda secara proporsional agar tidak melebihi batas maksimum.
 
 ## Project Structure
 
-- `diffdrive/`: Source code library
-- `tests/`: Unit testing
-- `.github/workflows/`: GitHub Actions
+- `diffdrive/`: Source code library.
+- `tests/`: Unit testing.
+- `.github/workflows/`: GitHub Actions untuk Continuous Integration.
 
 ## Installation
 
