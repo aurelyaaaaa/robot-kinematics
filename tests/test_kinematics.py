@@ -1,4 +1,7 @@
+
 import math
+
+import pytest
 
 from diffdrive.kinematics import (
     forward,
@@ -64,3 +67,19 @@ def test_saturate_wheel_speeds_exceed_limit():
 
     assert math.isclose(v_left, 1.5)
     assert math.isclose(v_right, 3.0)
+
+
+def test_forward_invalid_wheel_base():
+    with pytest.raises(ValueError):
+        forward(0.5, 0.5, 0)
+
+
+def test_inverse_invalid_wheel_base():
+    with pytest.raises(ValueError):
+        inverse(0.5, 0.2, -0.3)
+
+
+def test_saturate_invalid_max_speed():
+    with pytest.raises(ValueError):
+        saturate_wheel_speeds(2.0, 4.0, 0)
+
