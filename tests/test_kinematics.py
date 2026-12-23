@@ -83,3 +83,8 @@ def test_saturate_invalid_max_speed():
     with pytest.raises(ValueError):
         saturate_wheel_speeds(2.0, 4.0, 0)
 
+def test_inverse_rotation_in_place():
+    v_left, v_right = inverse(0.0, 1.0, 0.3)
+
+    assert math.isclose(v_left, -0.15)
+    assert math.isclose(v_right, 0.15)
