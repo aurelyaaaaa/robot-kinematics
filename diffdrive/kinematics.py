@@ -66,3 +66,29 @@ def saturate_wheel_speeds(
         v_right *= scale
 
     return v_left, v_right
+def odometry_from_ticks(
+    ticks_l: int,
+    ticks_r: int,
+    ticks_per_rev: int,
+    wheel_radius: float,
+    wheel_base: float,
+) -> tuple[float, float]:
+    """Menghitung perpindahan linear dan sudut robot dari tick encoder."""
+    if ticks_per_rev <= 0:
+        raise ValueError("ticks_per_rev harus lebih besar dari 0")
+
+    if wheel_radius <= 0:
+        raise ValueError("wheel_radius harus lebih besar dari 0")
+
+    if wheel_base <= 0:
+        raise ValueError("wheel_base harus lebih besar dari 0")
+
+    distance_per_tick = (2.0 * math.pi * wheel_radius) / ticks_per_rev
+
+    distance_left = ticks_l * distance_per_tick
+    distance_right = ticks_r * distance_per_tick
+
+    delta_s = (distance_right + distance_left) / 2.0
+    delta_theta = (distance_right - distance_left) / wheel_base
+
+    return delta_s, delta_theta
