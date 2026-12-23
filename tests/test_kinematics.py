@@ -88,3 +88,10 @@ def test_inverse_rotation_in_place():
 
     assert math.isclose(v_left, -0.15)
     assert math.isclose(v_right, 0.15)
+
+
+def test_saturate_wheel_speeds_negative():
+    v_left, v_right = saturate_wheel_speeds(-4.0, -2.0, 3.0)
+
+    assert math.isclose(v_left, -3.0)
+    assert math.isclose(v_right, -1.5)
